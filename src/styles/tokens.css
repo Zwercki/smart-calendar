@@ -1,0 +1,102 @@
+/* ==========================================================================
+ * Material Design 3 (Material You) Design-Tokens – Light Theme
+ * Zentrale Single Source of Truth für Farben, Rundungen, Elevation & Schrift.
+ * Komponenten dürfen KEINE Hardcoded-Hexwerte enthalten.
+ * ========================================================================== */
+
+:root {
+  /* Primary */
+  --md-sys-color-primary: #1a56db;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d8e2ff;
+  --md-sys-color-on-primary-container: #001a42;
+
+  /* Secondary */
+  --md-sys-color-secondary: #565e71;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #dae2f9;
+  --md-sys-color-on-secondary-container: #131b2c;
+
+  /* Tertiary */
+  --md-sys-color-tertiary: #705574;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #fad8fd;
+  --md-sys-color-on-tertiary-container: #29132e;
+
+  /* Surfaces (getönte Abstufungen statt harter Rahmen/Schatten) */
+  --md-sys-color-surface: #f9f9ff;
+  --md-sys-color-surface-dim: #d8dae2;
+  --md-sys-color-surface-bright: #f9f9ff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f2f3fa;
+  --md-sys-color-surface-container: #eceef6;
+  --md-sys-color-surface-container-high: #e6e8f0;
+  --md-sys-color-surface-container-highest: #e0e2ea;
+
+  /* Text / Icons */
+  --md-sys-color-on-surface: #191c22;
+  --md-sys-color-on-surface-variant: #434750;
+  --md-sys-color-inverse-surface: #2e3038;
+  --md-sys-color-inverse-on-surface: #eff0f8;
+
+  /* Outlines & Scrim */
+  --md-sys-color-outline: #737781;
+  --md-sys-color-outline-variant: #c3c6d1;
+  --md-sys-color-scrim: rgba(15, 20, 32, 0.38);
+
+  /* Error & Aktuelle Uhrzeit */
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-now-indicator: #d93025;
+
+  /* 8 semantische Kalender-Farben (Basis / Container / On-Container) */
+  --cal-color-blue: #1a56db;
+  --cal-color-blue-container: #d8e2ff;
+  --cal-color-blue-on-container: #002366;
+
+  --cal-color-teal: #006a6a;
+  --cal-color-teal-container: #c5f0ef;
+  --cal-color-teal-on-container: #002e2e;
+
+  --cal-color-violet: #6750a4;
+  --cal-color-violet-container: #eaddff;
+  --cal-color-violet-on-container: #2b185e;
+
+  --cal-color-rose: #b3265d;
+  --cal-color-rose-container: #ffd9e3;
+  --cal-color-rose-on-container: #4b0724;
+
+  --cal-color-amber: #a35e00;
+  --cal-color-amber-container: #ffe4be;
+  --cal-color-amber-on-container: #402100;
+
+  --cal-color-emerald: #1b6d3c;
+  --cal-color-emerald-container: #c8f2d4;
+  --cal-color-emerald-on-container: #053318;
+
+  --cal-color-indigo: #3949ab;
+  --cal-color-indigo-container: #dce1ff;
+  --cal-color-indigo-on-container: #131f6b;
+
+  --cal-color-coral: #b93822;
+  --cal-color-coral-container: #ffdbd4;
+  --cal-color-coral-on-container: #4a0e05;
+
+  /* M3 Shape Tokens */
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* M3 Elevation Tokens (dezent) */
+  --md-sys-elevation-1: 0 1px 2px rgba(15, 20, 32, 0.06), 0 1px 3px 1px rgba(15, 20, 32, 0.05);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(15, 20, 32, 0.08), 0 1px 2px rgba(15, 20, 32, 0.06);
+  --md-sys-elevation-3: 0 6px 18px 4px rgba(15, 20, 32, 0.1), 0 2px 6px rgba(15, 20, 32, 0.06);
+
+  /* M3 Typografie */
+  --md-sys-typescale-font:
+    'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
