@@ -1,4 +1,4 @@
-export type CalendarView = 'month' | 'week' | 'day';
+export type CalendarView = 'day' | 'week' | 'month' | 'year';
 
 export type CalendarColorKey =
   | 'blue'
@@ -34,6 +34,7 @@ export interface CalendarEvent {
   end_time: string;
   all_day: boolean;
   rrule: string | null;
+  reminder_minutes: number | null;
   created_by: string;
   created_at: string;
 }
@@ -51,6 +52,7 @@ export interface CreateEventInput {
   end_time: string;
   all_day: boolean;
   rrule?: string | null;
+  reminder_minutes?: number | null;
 }
 
 export interface UpdateEventInput {
@@ -61,4 +63,5 @@ export interface UpdateEventInput {
   end_time?: string;
   all_day?: boolean;
   rrule?: string | null;
+  reminder_minutes?: number | null;
 }

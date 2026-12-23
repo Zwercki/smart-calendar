@@ -1,88 +1,99 @@
 /* ==========================================================================
- * Material Design 3 (Material You) Design-Tokens – Light Theme
+ * Material Design 3 (Material You) Design-Tokens – Light & Dark Theme
  * Zentrale Single Source of Truth für Farben, Rundungen, Elevation & Schrift.
  * Komponenten dürfen KEINE Hardcoded-Hexwerte enthalten.
  * ========================================================================== */
 
 :root {
+  /* Folgt standardmäßig der System-Präferenz; folgt dem <meta>-Override */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
   /* Primary */
-  --md-sys-color-primary: #1a56db;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #d8e2ff;
-  --md-sys-color-on-primary-container: #001a42;
+  --md-sys-color-primary: light-dark(#1a56db, #adc6ff);
+  --md-sys-color-on-primary: light-dark(#ffffff, #002e69);
+  --md-sys-color-primary-container: light-dark(#d8e2ff, #004494);
+  --md-sys-color-on-primary-container: light-dark(#001a42, #d8e2ff);
 
   /* Secondary */
-  --md-sys-color-secondary: #565e71;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #dae2f9;
-  --md-sys-color-on-secondary-container: #131b2c;
+  --md-sys-color-secondary: light-dark(#565e71, #bec6dc);
+  --md-sys-color-on-secondary: light-dark(#ffffff, #283041);
+  --md-sys-color-secondary-container: light-dark(#dae2f9, #3e4759);
+  --md-sys-color-on-secondary-container: light-dark(#131b2c, #dae2f9);
 
   /* Tertiary */
-  --md-sys-color-tertiary: #705574;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #fad8fd;
-  --md-sys-color-on-tertiary-container: #29132e;
+  --md-sys-color-tertiary: light-dark(#705574, #ddbcef);
+  --md-sys-color-on-tertiary: light-dark(#ffffff, #3f2844);
+  --md-sys-color-tertiary-container: light-dark(#fad8fd, #573e5c);
+  --md-sys-color-on-tertiary-container: light-dark(#29132e, #fad8fd);
 
   /* Surfaces (getönte Abstufungen statt harter Rahmen/Schatten) */
-  --md-sys-color-surface: #f9f9ff;
-  --md-sys-color-surface-dim: #d8dae2;
-  --md-sys-color-surface-bright: #f9f9ff;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f2f3fa;
-  --md-sys-color-surface-container: #eceef6;
-  --md-sys-color-surface-container-high: #e6e8f0;
-  --md-sys-color-surface-container-highest: #e0e2ea;
+  --md-sys-color-surface: light-dark(#f9f9ff, #111318);
+  --md-sys-color-surface-dim: light-dark(#d8dae2, #111318);
+  --md-sys-color-surface-bright: light-dark(#f9f9ff, #37393e);
+  --md-sys-color-surface-container-lowest: light-dark(#ffffff, #12141a);
+  --md-sys-color-surface-container-low: light-dark(#f2f3fa, #191c22);
+  --md-sys-color-surface-container: light-dark(#eceef6, #21252d);
+  --md-sys-color-surface-container-high: light-dark(#e6e8f0, #2a2f39);
+  --md-sys-color-surface-container-highest: light-dark(#e0e2ea, #343a46);
 
   /* Text / Icons */
-  --md-sys-color-on-surface: #191c22;
-  --md-sys-color-on-surface-variant: #434750;
-  --md-sys-color-inverse-surface: #2e3038;
-  --md-sys-color-inverse-on-surface: #eff0f8;
+  --md-sys-color-on-surface: light-dark(#191c22, #e3e5ee);
+  --md-sys-color-on-surface-variant: light-dark(#434750, #c3c6d1);
+  --md-sys-color-inverse-surface: light-dark(#2e3038, #e3e5ee);
+  --md-sys-color-inverse-on-surface: light-dark(#eff0f8, #191c22);
 
   /* Outlines & Scrim */
-  --md-sys-color-outline: #737781;
-  --md-sys-color-outline-variant: #c3c6d1;
-  --md-sys-color-scrim: rgba(15, 20, 32, 0.38);
+  --md-sys-color-outline: light-dark(#737781, #8d919c);
+  --md-sys-color-outline-variant: light-dark(#c3c6d1, #3e424c);
+  --md-sys-color-scrim: light-dark(rgba(15, 20, 32, 0.38), rgba(0, 0, 0, 0.6));
 
   /* Error & Aktuelle Uhrzeit */
-  --md-sys-color-error: #ba1a1a;
-  --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #ffdad6;
-  --md-sys-color-on-error-container: #410002;
-  --md-sys-color-now-indicator: #d93025;
+  --md-sys-color-error: light-dark(#ba1a1a, #ffb4ab);
+  --md-sys-color-on-error: light-dark(#ffffff, #690005);
+  --md-sys-color-error-container: light-dark(#ffdad6, #93000a);
+  --md-sys-color-on-error-container: light-dark(#410002, #ffdad6);
+  --md-sys-color-now-indicator: light-dark(#d93025, #f28b82);
 
   /* 8 semantische Kalender-Farben (Basis / Container / On-Container) */
-  --cal-color-blue: #1a56db;
-  --cal-color-blue-container: #d8e2ff;
-  --cal-color-blue-on-container: #002366;
+  --cal-color-blue: light-dark(#1a56db, #8ab4f8);
+  --cal-color-blue-container: light-dark(#d8e2ff, #17325c);
+  --cal-color-blue-on-container: light-dark(#002366, #d8e2ff);
 
-  --cal-color-teal: #006a6a;
-  --cal-color-teal-container: #c5f0ef;
-  --cal-color-teal-on-container: #002e2e;
+  --cal-color-teal: light-dark(#006a6a, #6cd6d6);
+  --cal-color-teal-container: light-dark(#c5f0ef, #004242);
+  --cal-color-teal-on-container: light-dark(#002e2e, #c5f0ef);
 
-  --cal-color-violet: #6750a4;
-  --cal-color-violet-container: #eaddff;
-  --cal-color-violet-on-container: #2b185e;
+  --cal-color-violet: light-dark(#6750a4, #c8b3ff);
+  --cal-color-violet-container: light-dark(#eaddff, #3d2870);
+  --cal-color-violet-on-container: light-dark(#2b185e, #eaddff);
 
-  --cal-color-rose: #b3265d;
-  --cal-color-rose-container: #ffd9e3;
-  --cal-color-rose-on-container: #4b0724;
+  --cal-color-rose: light-dark(#b3265d, #ff8fb4);
+  --cal-color-rose-container: light-dark(#ffd9e3, #661435);
+  --cal-color-rose-on-container: light-dark(#4b0724, #ffd9e3);
 
-  --cal-color-amber: #a35e00;
-  --cal-color-amber-container: #ffe4be;
-  --cal-color-amber-on-container: #402100;
+  --cal-color-amber: light-dark(#a35e00, #f6b856);
+  --cal-color-amber-container: light-dark(#ffe4be, #593200);
+  --cal-color-amber-on-container: light-dark(#402100, #ffe4be);
 
-  --cal-color-emerald: #1b6d3c;
-  --cal-color-emerald-container: #c8f2d4;
-  --cal-color-emerald-on-container: #053318;
+  --cal-color-emerald: light-dark(#1b6d3c, #7ad99b);
+  --cal-color-emerald-container: light-dark(#c8f2d4, #0f4725);
+  --cal-color-emerald-on-container: light-dark(#053318, #c8f2d4);
 
-  --cal-color-indigo: #3949ab;
-  --cal-color-indigo-container: #dce1ff;
-  --cal-color-indigo-on-container: #131f6b;
+  --cal-color-indigo: light-dark(#3949ab, #a4b3ff);
+  --cal-color-indigo-container: light-dark(#dce1ff, #212e78);
+  --cal-color-indigo-on-container: light-dark(#131f6b, #dce1ff);
 
-  --cal-color-coral: #b93822;
-  --cal-color-coral-container: #ffdbd4;
-  --cal-color-coral-on-container: #4a0e05;
+  --cal-color-coral: light-dark(#b93822, #ff9a85);
+  --cal-color-coral-container: light-dark(#ffdbd4, #691b0d);
+  --cal-color-coral-on-container: light-dark(#4a0e05, #ffdbd4);
 
   /* M3 Shape Tokens */
   --md-sys-shape-corner-small: 8px;
@@ -98,5 +109,20 @@
 
   /* M3 Typografie */
   --md-sys-typescale-font:
-    'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Tiefere Schatten im Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+    --md-sys-elevation-2: 0 3px 8px 2px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-3: 0 8px 24px 4px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --md-sys-elevation-2: 0 3px 8px 2px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-3: 0 8px 24px 4px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.35);
 }

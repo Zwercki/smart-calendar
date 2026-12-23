@@ -1,11 +1,16 @@
 import type { CalendarEvent, CreateEventInput, UpdateEventInput } from '../types/calendar';
 import { requireSupabase } from './supabase';
 
-export async function fetchEventsInRange(rangeStartIso: string, rangeEndIso: string): Promise<CalendarEvent[]> {
+export async function fetchEventsInRange(
+  rangeStartIso: string,
+  rangeEndIso: string,
+): Promise<CalendarEvent[]> {
   const client = requireSupabase();
   const { data, error } = await client
     .from('events')
-    .select('id, calendar_id, title, description, start_time, end_time, all_day, rrule, created_by, created_at')
+    .select(
+      'id, calendar_id, title, description, start_time, end_time, all_day, rrule, reminder_minutes, created_by, created_at',
+    )
     .lte('start_time', rangeEndIso)
     .gte('end_time', rangeStartIso)
     .order('start_time', { ascending: true });
@@ -31,9 +36,12 @@ export async function createEvent(
       end_time: input.end_time,
       all_day: input.all_day,
       rrule: input.rrule ?? null,
+      reminder_minutes: input.reminder_minutes ?? null,
       created_by: createdBy,
     })
-    .select('id, calendar_id, title, description, start_time, end_time, all_day, rrule, created_by, created_at')
+    .select(
+      'id, calendar_id, title, description, start_time, end_time, all_day, rrule, reminder_minutes, created_by, created_at',
+    )
     .single();
 
   if (error) {
@@ -59,7 +67,9 @@ export async function updateEvent(
     .from('events')
     .update(payload)
     .eq('id', eventId)
-    .select('id, calendar_id, title, description, start_time, end_time, all_day, rrule, created_by, created_at')
+    .select(
+      'id, calendar_id, title, description, start_time, end_time, all_day, rrule, reminder_minutes, created_by, created_at',
+    )
     .single();
 
   if (error) {
