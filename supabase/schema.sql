@@ -66,10 +66,12 @@ CREATE TABLE IF NOT EXISTS public.events (
   end_time TIMESTAMPTZ NOT NULL,
   all_day BOOLEAN NOT NULL DEFAULT false,
   rrule TEXT NULL,
+  reminder_minutes INTEGER NULL,
   created_by UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT events_title_not_empty CHECK (char_length(trim(title)) > 0),
-  CONSTRAINT events_valid_time_range CHECK (end_time >= start_time)
+  CONSTRAINT events_valid_time_range CHECK (end_time >= start_time),
+  CONSTRAINT events_reminder_non_negative CHECK (reminder_minutes IS NULL OR reminder_minutes >= 0)
 );
 
 CREATE INDEX IF NOT EXISTS idx_events_calendar_time

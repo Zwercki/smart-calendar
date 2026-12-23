@@ -1,15 +1,24 @@
 import { useState, type FormEvent } from 'react';
-import { CalendarDays, Eye, EyeOff, Loader2, ShieldAlert } from 'lucide-react';
+import { CalendarDays, Eye, EyeOff, Loader2, Moon, ShieldAlert, Sun } from 'lucide-react';
+import type { ResolvedTheme } from '../../hooks/useTheme';
 
 type AuthMode = 'login' | 'register';
 
 interface AuthScreenProps {
   isConfigured: boolean;
+  resolvedTheme: ResolvedTheme;
+  onToggleTheme: () => void;
   onSignIn: (username: string, password: string) => Promise<string | null>;
   onSignUp: (username: string, password: string) => Promise<string | null>;
 }
 
-export function AuthScreen({ isConfigured, onSignIn, onSignUp }: AuthScreenProps) {
+export function AuthScreen({
+  isConfigured,
+  resolvedTheme,
+  onToggleTheme,
+  onSignIn,
+  onSignUp,
+}: AuthScreenProps) {
   const [mode, setMode] = useState<AuthMode>('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -43,7 +52,25 @@ export function AuthScreen({ isConfigured, onSignIn, onSignUp }: AuthScreenProps
   };
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-surface-low px-4 py-8 pt-safe pb-safe">
+    <main className="relative flex min-h-dvh items-center justify-center bg-surface-low px-4 py-8 pt-safe pb-safe">
+      <button
+        type="button"
+        onClick={onToggleTheme}
+        aria-label={
+          resolvedTheme === 'dark' ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln'
+        }
+        title={
+          resolvedTheme === 'dark' ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln'
+        }
+        className="fixed right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-surface-container text-on-surface-variant shadow-m3-1 transition-colors hover:bg-surface-highest hover:text-on-surface"
+      >
+        {resolvedTheme === 'dark' ? (
+          <Sun className="h-5 w-5" aria-hidden="true" />
+        ) : (
+          <Moon className="h-5 w-5" aria-hidden="true" />
+        )}
+      </button>
+
       <section className="w-full max-w-md rounded-xl bg-surface-lowest p-6 shadow-m3-2 sm:p-8">
         <div className="mb-6 flex flex-col items-center text-center">
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">

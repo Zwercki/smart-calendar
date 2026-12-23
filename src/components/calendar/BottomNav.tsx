@@ -1,4 +1,4 @@
-import { Calendar, CalendarDays, CalendarRange, PanelLeft } from 'lucide-react';
+import { Calendar, CalendarDays, CalendarRange, Grid2x2, PanelLeft } from 'lucide-react';
 import type { CalendarView } from '../../types/calendar';
 
 interface BottomNavProps {
@@ -12,9 +12,10 @@ const ITEMS: ReadonlyArray<{
   label: string;
   Icon: typeof Calendar;
 }> = [
-  { value: 'month', label: 'Monat', Icon: CalendarDays },
-  { value: 'week', label: 'Woche', Icon: CalendarRange },
   { value: 'day', label: 'Tag', Icon: Calendar },
+  { value: 'week', label: 'Woche', Icon: CalendarRange },
+  { value: 'month', label: 'Monat', Icon: CalendarDays },
+  { value: 'year', label: 'Jahr', Icon: Grid2x2 },
 ];
 
 export function BottomNav({ view, onChangeView, onOpenDrawer }: BottomNavProps) {
@@ -31,10 +32,10 @@ export function BottomNav({ view, onChangeView, onOpenDrawer }: BottomNavProps) 
             type="button"
             aria-current={active ? 'page' : undefined}
             onClick={() => onChangeView(value)}
-            className="flex min-h-14 min-w-16 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-on-surface-variant"
+            className="flex min-h-14 min-w-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-medium text-on-surface-variant"
           >
             <span
-              className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${
+              className={`flex h-8 w-12 items-center justify-center rounded-full transition-colors ${
                 active ? 'bg-secondary-container text-on-secondary-container' : ''
               }`}
             >
@@ -48,9 +49,9 @@ export function BottomNav({ view, onChangeView, onOpenDrawer }: BottomNavProps) 
       <button
         type="button"
         onClick={onOpenDrawer}
-        className="flex min-h-14 min-w-16 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-medium text-on-surface-variant"
+        className="flex min-h-14 min-w-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-medium text-on-surface-variant"
       >
-        <span className="flex h-8 w-14 items-center justify-center rounded-full">
+        <span className="flex h-8 w-12 items-center justify-center rounded-full">
           <PanelLeft className="h-5 w-5" aria-hidden="true" />
         </span>
         <span>Kalender</span>

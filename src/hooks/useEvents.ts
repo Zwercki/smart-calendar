@@ -84,6 +84,7 @@ export function useEvents({
         end_time: input.end_time,
         all_day: input.all_day,
         rrule: input.rrule ?? null,
+        reminder_minutes: input.reminder_minutes ?? null,
         created_by: userId,
         created_at: new Date().toISOString(),
       };

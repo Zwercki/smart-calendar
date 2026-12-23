@@ -1,7 +1,9 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useCalendars } from '../../hooks/useCalendars';
+import { useEventReminders } from '../../hooks/useEventReminders';
 import { useEvents } from '../../hooks/useEvents';
+import type { ResolvedTheme, ThemePreference } from '../../hooks/useTheme';
 import type { CalendarEvent, CalendarItem, CalendarView } from '../../types/calendar';
 import { getVisibleDateRange, shiftDate } from '../../utils/dateUtils';
 import { CreateCalendarModal } from '../modals/CreateCalendarModal';
@@ -12,14 +14,25 @@ import { MonthView } from './MonthView';
 import { Sidebar } from './Sidebar';
 import { TimeGridView } from './TimeGridView';
 import { TopBar } from './TopBar';
+import { YearView } from './YearView';
 
 interface CalendarShellProps {
   userId: string;
   username: string;
+  theme: ThemePreference;
+  resolvedTheme: ResolvedTheme;
+  onChangeTheme: (theme: ThemePreference) => void;
   onSignOut: () => void;
 }
 
-export function CalendarShell({ userId, username, onSignOut }: CalendarShellProps) {
+export function CalendarShell({
+  userId,
+  username,
+  theme,
+  resolvedTheme,
+  onChangeTheme,
+  onSignOut,
+}: CalendarShellProps) {
   const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
   const [view, setView] = useState<CalendarView>('month');
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
@@ -34,10 +47,16 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
 
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const toastIdRef = useRef(0);
+  const calendarAreaRef = useRef<HTMLElement>(null);
 
   const showError = useCallback((text: string) => {
     toastIdRef.current += 1;
     setToast({ id: toastIdRef.current, text, tone: 'error' });
+  }, []);
+
+  const showInfo = useCallback((text: string) => {
+    toastIdRef.current += 1;
+    setToast({ id: toastIdRef.current, text, tone: 'info' });
   }, []);
 
   const dismissToast = useCallback(() => {
@@ -60,6 +79,8 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
     onError: showError,
   });
 
+  useEventReminders({ events, onNotify: showInfo });
+
   const calendarById = useMemo(() => {
     const map = new Map<string, CalendarItem>();
     for (const cal of calendars) {
@@ -81,12 +102,24 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
     }
   }, []);
 
-  const handleOpenCreateEvent = useCallback((date?: Date, hour: number | null = null) => {
-    setEditingEvent(null);
-    setModalInitialDate(date ?? currentDate);
-    setModalInitialHour(hour);
-    setEventModalOpen(true);
-  }, [currentDate]);
+  const handleOpenCreateEvent = useCallback(
+    (date?: Date, hour: number | null = null) => {
+      setEditingEvent(null);
+      setModalInitialDate(date ?? currentDate);
+      setModalInitialHour(hour);
+      setEventModalOpen(true);
+    },
+    [currentDate],
+  );
+
+  // Bei erneutem Klick auf "Neuer Termin" wird das offene Fenster geschlossen (kein neues geöffnet)
+  const handleToggleCreateEvent = useCallback(() => {
+    if (eventModalOpen) {
+      setEventModalOpen(false);
+      return;
+    }
+    handleOpenCreateEvent(currentDate, null);
+  }, [eventModalOpen, handleOpenCreateEvent, currentDate]);
 
   const handleSelectEvent = useCallback((event: CalendarEvent) => {
     setEditingEvent(event);
@@ -96,6 +129,11 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
   const handleOpenDayView = useCallback((date: Date) => {
     setCurrentDate(date);
     setView('day');
+  }, []);
+
+  const handleOpenMonthView = useCallback((date: Date) => {
+    setCurrentDate(date);
+    setView('month');
   }, []);
 
   const handleSignOut = useCallback(() => {
@@ -108,11 +146,14 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
         currentDate={currentDate}
         view={view}
         username={username}
+        sidebarOpen={desktopSidebarOpen}
+        theme={theme}
+        resolvedTheme={resolvedTheme}
+        onChangeTheme={onChangeTheme}
         onToggleSidebar={handleToggleSidebar}
         onToday={() => setCurrentDate(new Date())}
         onNavigate={(direction) => setCurrentDate((prev) => shiftDate(prev, view, direction))}
         onChangeView={setView}
-        onOpenCreateEvent={() => handleOpenCreateEvent(currentDate, null)}
         onSignOut={handleSignOut}
       />
 
@@ -127,12 +168,24 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
           visibleCalendarIds={visibleCalendarIds}
           onToggleCalendar={toggleCalendarVisibility}
           onOpenCreateCalendar={() => setCalendarModalOpen(true)}
-          onOpenCreateEvent={() => handleOpenCreateEvent(currentDate, null)}
+          onOpenCreateEvent={handleToggleCreateEvent}
         />
 
-        <main className="min-h-0 min-w-0 flex-1 overflow-hidden md:pb-3 md:pr-3">
+        <main
+          ref={calendarAreaRef}
+          className="min-h-0 min-w-0 flex-1 overflow-hidden md:pb-3 md:pr-3"
+        >
           <div className="h-full w-full overflow-hidden bg-surface-lowest md:rounded-xl md:shadow-m3-1">
-            {view === 'month' ? (
+            {view === 'year' ? (
+              <YearView
+                currentDate={currentDate}
+                events={visibleEvents}
+                calendarById={calendarById}
+                onSelectMonth={handleOpenMonthView}
+                onOpenDayView={handleOpenDayView}
+                onSelectEvent={handleSelectEvent}
+              />
+            ) : view === 'month' ? (
               <MonthView
                 currentDate={currentDate}
                 events={visibleEvents}
@@ -158,7 +211,7 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
       {/* M3 Floating Action Button (FAB) */}
       <button
         type="button"
-        onClick={() => handleOpenCreateEvent(currentDate, null)}
+        onClick={handleToggleCreateEvent}
         aria-label="Neuen Termin erstellen"
         className="fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-lg bg-primary-container text-on-primary-container shadow-m3-2 transition-all hover:shadow-m3-3 active:scale-95 bottom-safe-fab md:right-6 md:hidden"
       >
@@ -177,6 +230,8 @@ export function CalendarShell({ userId, username, onSignOut }: CalendarShellProp
         initialDate={modalInitialDate}
         initialHour={modalInitialHour}
         calendars={calendars}
+        boundsRef={calendarAreaRef}
+        sidebarOpen={desktopSidebarOpen}
         onClose={() => setEventModalOpen(false)}
         onCreate={(input) => {
           void createEvent(input);

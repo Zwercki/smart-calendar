@@ -2,9 +2,11 @@ import { Loader2 } from 'lucide-react';
 import { AuthScreen } from './components/auth/AuthScreen';
 import { CalendarShell } from './components/calendar/CalendarShell';
 import { useAuth } from './hooks/useAuth';
+import { useTheme } from './hooks/useTheme';
 
 export function App() {
   const { session, user, username, loading, isConfigured, signIn, signUp, signOut } = useAuth();
+  const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme();
 
   if (loading) {
     return (
@@ -16,8 +18,25 @@ export function App() {
   }
 
   if (!session || !user) {
-    return <AuthScreen isConfigured={isConfigured} onSignIn={signIn} onSignUp={signUp} />;
+    return (
+      <AuthScreen
+        isConfigured={isConfigured}
+        resolvedTheme={resolvedTheme}
+        onToggleTheme={toggleTheme}
+        onSignIn={signIn}
+        onSignUp={signUp}
+      />
+    );
   }
 
-  return <CalendarShell userId={user.id} username={username} onSignOut={() => void signOut()} />;
+  return (
+    <CalendarShell
+      userId={user.id}
+      username={username}
+      theme={theme}
+      resolvedTheme={resolvedTheme}
+      onChangeTheme={setTheme}
+      onSignOut={() => void signOut()}
+    />
+  );
 }

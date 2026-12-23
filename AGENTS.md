@@ -56,3 +56,10 @@ supabase/
 - Jede Änderung am Supabase-Schema (Tabellen, Spalten, Indizes, Trigger, RLS-Policies) muss **sofort** in `supabase/schema.sql` (oder als neue nummerierte Datei in `supabase/migrations/`) dokumentiert werden, damit beide Entwickler jederzeit denselben Datenbank-Stand reproduzieren können.
 - Row Level Security (RLS) muss auf **jeder** Tabelle aktiviert sein.
 - Alle Zeitstempel werden in UTC (`TIMESTAMPTZ`) gespeichert und erst im Frontend in die lokale Zeitzone umgerechnet.
+
+### Deployment (Vercel)
+
+- Das Projekt wird automatisch über Vercel deployt, sobald Änderungen in `main` gemergt werden.
+- Führe **keine** manuellen Deployments (`vercel --prod`) aus und committe niemals `.vercel/` oder `.env`.
+- Wenn eine neue Umgebungsvariable (`VITE_*`) eingeführt wird, dokumentiere sie zwingend in `.env.example` und weise am Ende deiner Antwort explizit darauf hin, dass sie im Vercel-Dashboard nachgetragen werden muss.
+- Falls später Client-Side-Routing (z. B. React Router mit Unterpfaden) ergänzt wird, erstelle eine `vercel.json` mit Fallback-Rewrite auf `index.html`.

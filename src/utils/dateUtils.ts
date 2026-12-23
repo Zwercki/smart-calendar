@@ -2,10 +2,12 @@ import {
   addDays,
   addMonths,
   addWeeks,
+  addYears,
   eachDayOfInterval,
   endOfDay,
   endOfMonth,
   endOfWeek,
+  endOfYear,
   format,
   isSameDay,
   isSameMonth,
@@ -14,9 +16,11 @@ import {
   startOfDay,
   startOfMonth,
   startOfWeek,
+  startOfYear,
   subDays,
   subMonths,
   subWeeks,
+  subYears,
 } from 'date-fns';
 import { de } from 'date-fns/locale';
 import type { CalendarEvent, CalendarView } from '../types/calendar';
@@ -40,6 +44,9 @@ export function getWeekDays(date: Date): Date[] {
 }
 
 export function getVisibleDateRange(date: Date, view: CalendarView): { start: Date; end: Date } {
+  if (view === 'year') {
+    return { start: startOfDay(startOfYear(date)), end: endOfDay(endOfYear(date)) };
+  }
   if (view === 'month') {
     const start = startOfWeek(startOfMonth(date), { weekStartsOn: WEEK_STARTS_ON });
     const end = endOfWeek(endOfMonth(date), { weekStartsOn: WEEK_STARTS_ON });
@@ -54,6 +61,9 @@ export function getVisibleDateRange(date: Date, view: CalendarView): { start: Da
 }
 
 export function shiftDate(date: Date, view: CalendarView, direction: -1 | 1): Date {
+  if (view === 'year') {
+    return direction === 1 ? addYears(date, 1) : subYears(date, 1);
+  }
   if (view === 'month') {
     return direction === 1 ? addMonths(date, 1) : subMonths(date, 1);
   }
@@ -85,6 +95,7 @@ export function formatDayTitle(date: Date): string {
 }
 
 export function formatViewTitle(date: Date, view: CalendarView): string {
+  if (view === 'year') return format(date, 'yyyy', { locale: de });
   if (view === 'month') return formatMonthYear(date);
   if (view === 'week') return formatWeekRange(date);
   return formatDayTitle(date);
