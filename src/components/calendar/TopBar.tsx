@@ -9,6 +9,7 @@ import {
   Menu,
   Monitor,
   Moon,
+  Settings,
   Sun,
 } from 'lucide-react';
 import type { ResolvedTheme, ThemePreference } from '../../hooks/useTheme';
@@ -19,6 +20,7 @@ interface TopBarProps {
   currentDate: Date;
   view: CalendarView;
   username: string;
+  avatarUrl: string | null;
   sidebarOpen: boolean;
   theme: ThemePreference;
   resolvedTheme: ResolvedTheme;
@@ -27,6 +29,7 @@ interface TopBarProps {
   onToday: () => void;
   onNavigate: (direction: -1 | 1) => void;
   onChangeView: (view: CalendarView) => void;
+  onOpenAccountSettings: () => void;
   onSignOut: () => void;
 }
 
@@ -51,6 +54,7 @@ export function TopBar({
   currentDate,
   view,
   username,
+  avatarUrl,
   sidebarOpen,
   theme,
   resolvedTheme,
@@ -59,10 +63,12 @@ export function TopBar({
   onToday,
   onNavigate,
   onChangeView,
+  onOpenAccountSettings,
   onSignOut,
 }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [viewMenuOpen, setViewMenuOpen] = useState(false);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const viewMenuRef = useRef<HTMLDivElement>(null);
 
@@ -92,6 +98,7 @@ export function TopBar({
   }, [menuOpen, viewMenuOpen]);
 
   const initial = username.trim().charAt(0).toUpperCase() || 'U';
+  const showAvatarImage = Boolean(avatarUrl) && avatarUrl !== failedAvatarUrl;
   const title = formatViewTitle(currentDate, view);
   const currentViewLabel =
     VIEW_OPTIONS.find((option) => option.value === view)?.label ?? 'Monat';
@@ -223,9 +230,18 @@ export function TopBar({
             aria-expanded={menuOpen}
             aria-haspopup="menu"
             aria-label={`Benutzermenü für ${username}`}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-on-primary-container transition-all hover:shadow-m3-1"
+            className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-primary-container text-sm font-bold text-on-primary-container transition-all hover:shadow-m3-1"
           >
-            {initial}
+            {showAvatarImage ? (
+              <img
+                src={avatarUrl ?? ''}
+                alt=""
+                onError={() => setFailedAvatarUrl(avatarUrl)}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              initial
+            )}
           </button>
 
           {menuOpen && (
@@ -233,11 +249,25 @@ export function TopBar({
               role="menu"
               className="absolute right-0 top-12 z-50 w-64 rounded-lg bg-surface-lowest p-2 shadow-m3-3 ring-1 ring-outline-variant/40"
             >
-              <div className="mb-2 rounded-md bg-surface-container px-3 py-2.5">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-on-surface-variant">
-                  Angemeldet als
-                </p>
-                <p className="truncate text-sm font-semibold text-on-surface">{username}</p>
+              <div className="mb-2 flex items-center gap-3 rounded-md bg-surface-container px-3 py-2.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-container text-sm font-bold text-on-primary-container">
+                  {showAvatarImage ? (
+                    <img
+                      src={avatarUrl ?? ''}
+                      alt=""
+                      onError={() => setFailedAvatarUrl(avatarUrl)}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    initial
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-on-surface-variant">
+                    Angemeldet als
+                  </p>
+                  <p className="truncate text-sm font-semibold text-on-surface">{username}</p>
+                </div>
               </div>
 
               <div className="mb-2 px-1">
@@ -276,6 +306,19 @@ export function TopBar({
                   })}
                 </div>
               </div>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenAccountSettings();
+                }}
+                className="flex min-h-11 w-full items-center gap-2.5 rounded-md px-3 text-sm font-medium text-on-surface transition-colors hover:bg-surface-container"
+              >
+                <Settings className="h-4 w-4 text-on-surface-variant" aria-hidden="true" />
+                <span>Kontoeinstellungen</span>
+              </button>
 
               <button
                 type="button"

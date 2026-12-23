@@ -5,7 +5,21 @@ import { useAuth } from './hooks/useAuth';
 import { useTheme } from './hooks/useTheme';
 
 export function App() {
-  const { session, user, username, loading, isConfigured, signIn, signUp, signOut } = useAuth();
+  const {
+    session,
+    user,
+    username,
+    avatarUrl,
+    loading,
+    isConfigured,
+    signIn,
+    signUp,
+    signOut,
+    updateUsername,
+    updatePassword,
+    uploadAvatar,
+    removeAvatar,
+  } = useAuth();
   const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme();
 
   if (loading) {
@@ -33,9 +47,14 @@ export function App() {
     <CalendarShell
       userId={user.id}
       username={username}
+      avatarUrl={avatarUrl}
       theme={theme}
       resolvedTheme={resolvedTheme}
       onChangeTheme={setTheme}
+      onUpdateUsername={updateUsername}
+      onUpdatePassword={updatePassword}
+      onUploadAvatar={uploadAvatar}
+      onRemoveAvatar={removeAvatar}
       onSignOut={() => void signOut()}
     />
   );

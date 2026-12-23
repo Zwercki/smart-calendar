@@ -6,6 +6,7 @@ import { useEvents } from '../../hooks/useEvents';
 import type { ResolvedTheme, ThemePreference } from '../../hooks/useTheme';
 import type { CalendarEvent, CalendarItem, CalendarView } from '../../types/calendar';
 import { getVisibleDateRange, shiftDate } from '../../utils/dateUtils';
+import { AccountSettingsModal } from '../modals/AccountSettingsModal';
 import { CreateCalendarModal } from '../modals/CreateCalendarModal';
 import { EventModal } from '../modals/EventModal';
 import { Toast, type ToastMessage } from '../ui/Toast';
@@ -19,18 +20,28 @@ import { YearView } from './YearView';
 interface CalendarShellProps {
   userId: string;
   username: string;
+  avatarUrl: string | null;
   theme: ThemePreference;
   resolvedTheme: ResolvedTheme;
   onChangeTheme: (theme: ThemePreference) => void;
+  onUpdateUsername: (newUsername: string) => Promise<string | null>;
+  onUpdatePassword: (currentPassword: string, newPassword: string) => Promise<string | null>;
+  onUploadAvatar: (file: File) => Promise<string | null>;
+  onRemoveAvatar: () => Promise<string | null>;
   onSignOut: () => void;
 }
 
 export function CalendarShell({
   userId,
   username,
+  avatarUrl,
   theme,
   resolvedTheme,
   onChangeTheme,
+  onUpdateUsername,
+  onUpdatePassword,
+  onUploadAvatar,
+  onRemoveAvatar,
   onSignOut,
 }: CalendarShellProps) {
   const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
@@ -44,6 +55,7 @@ export function CalendarShell({
   const [modalInitialHour, setModalInitialHour] = useState<number | null>(null);
 
   const [calendarModalOpen, setCalendarModalOpen] = useState(false);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
 
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const toastIdRef = useRef(0);
@@ -146,6 +158,7 @@ export function CalendarShell({
         currentDate={currentDate}
         view={view}
         username={username}
+        avatarUrl={avatarUrl}
         sidebarOpen={desktopSidebarOpen}
         theme={theme}
         resolvedTheme={resolvedTheme}
@@ -154,6 +167,7 @@ export function CalendarShell({
         onToday={() => setCurrentDate(new Date())}
         onNavigate={(direction) => setCurrentDate((prev) => shiftDate(prev, view, direction))}
         onChangeView={setView}
+        onOpenAccountSettings={() => setAccountModalOpen(true)}
         onSignOut={handleSignOut}
       />
 
@@ -250,6 +264,17 @@ export function CalendarShell({
         onCreate={(input) => {
           void createCalendar(input);
         }}
+      />
+
+      <AccountSettingsModal
+        open={accountModalOpen}
+        username={username}
+        avatarUrl={avatarUrl}
+        onClose={() => setAccountModalOpen(false)}
+        onUpdateUsername={onUpdateUsername}
+        onUpdatePassword={onUpdatePassword}
+        onUploadAvatar={onUploadAvatar}
+        onRemoveAvatar={onRemoveAvatar}
       />
 
       <Toast toast={toast} onDismiss={dismissToast} />
